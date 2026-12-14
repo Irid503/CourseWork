@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Event
+from .models import Booking, Event
 
 
 class EventSerializer(serializers.ModelSerializer):
@@ -16,3 +16,10 @@ class EventSerializer(serializers.ModelSerializer):
             "price",
             "cancelled",
         ]
+
+
+class BookingSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Booking
+        fields = ["id", "event", "owner", "quantity", "created_at"]
+        read_only_fields = ["owner", "created_at"]

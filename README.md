@@ -19,6 +19,11 @@ python manage.py runserver
 ## API
 
 ```
-GET /api/events/          список мероприятий
-GET /api/events/{id}/     карточка мероприятия
+GET /api/events/            список мероприятий
+GET /api/events/{id}/       карточка мероприятия
+GET /api/bookings/          мои брони
+POST /api/bookings/         забронировать билеты
+DELETE /api/bookings/{id}/  удалить свою бронь
 ```
+
+Брони доступны только после входа: http://127.0.0.1:8000/api-auth/login/
