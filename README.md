@@ -27,6 +27,7 @@ python manage.py test
 ```
 GET /api/events/            список мероприятий
 GET /api/events/{id}/       карточка мероприятия
+GET /api/events/upcoming/   будущие мероприятия без отмены
 GET /api/bookings/          мои брони
 POST /api/bookings/         забронировать билеты
 DELETE /api/bookings/{id}/  удалить свою бронь

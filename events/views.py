@@ -1,5 +1,7 @@
+from django.utils import timezone
 from django_filters import rest_framework as filters
 from rest_framework import mixins, permissions, viewsets
+from rest_framework.decorators import action
 from rest_framework.filters import SearchFilter
 
 from .models import Booking, Event
@@ -24,6 +26,15 @@ class EventViewSet(viewsets.ReadOnlyModelViewSet):
     filter_backends = [filters.DjangoFilterBackend, SearchFilter]
     filterset_class = EventFilter
     search_fields = ["title"]
+
+    @action(methods=["get"], detail=False)
+    def upcoming(self, request):
+        events = self.get_queryset().filter(
+            starts_on__gte=timezone.localdate(), cancelled=False
+        )
+        page = self.paginate_queryset(events)
+        serializer = self.get_serializer(page, many=True)
+        return self.get_paginated_response(serializer.data)
 
 
 class BookingViewSet(
