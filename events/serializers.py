@@ -19,7 +19,17 @@ class EventSerializer(serializers.ModelSerializer):
 
 
 class BookingSerializer(serializers.ModelSerializer):
+    quantity = serializers.IntegerField(min_value=1)
+
     class Meta:
         model = Booking
         fields = ["id", "event", "owner", "quantity", "created_at"]
         read_only_fields = ["owner", "created_at"]
+
+    def validate(self, attrs):
+        limit = attrs["event"].ticket_limit
+        if attrs["quantity"] > limit:
+            raise serializers.ValidationError(
+                {"quantity": f"Лимит билетов на одну бронь: {limit}."}
+            )
+        return attrs
