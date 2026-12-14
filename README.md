@@ -32,6 +32,16 @@ POST /api/bookings/         забронировать билеты
 DELETE /api/bookings/{id}/  удалить свою бронь
 ```
 
+Фильтры каталога, можно сочетать через &:
+
+```
+GET /api/events/?venue=1
+GET /api/events/?date=2030-09-01
+GET /api/events/?price_max=500
+GET /api/events/?cancelled=false
+GET /api/events/?min_limit=2
+```
+
 Брони доступны только после входа: http://127.0.0.1:8000/api-auth/login/
 
 ## Примеры запросов
