@@ -15,3 +15,10 @@ python manage.py runserver
 ```
 
 Админка: http://127.0.0.1:8000/admin/
+
+## API
+
+```
+GET /api/events/          список мероприятий
+GET /api/events/{id}/     карточка мероприятия
+```
