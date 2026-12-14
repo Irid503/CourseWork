@@ -55,5 +55,5 @@ class BookingApiTests(APITestCase):
         self.client.force_authenticate(user=self.anna)
         response = self.client.get("/api/bookings/")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual([item["id"] for item in response.data], [own.pk])
+        self.assertEqual([item["id"] for item in response.data["results"]], [own.pk])
         self.assertEqual(Booking.objects.count(), 2)
