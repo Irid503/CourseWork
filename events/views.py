@@ -1,5 +1,6 @@
 from django_filters import rest_framework as filters
 from rest_framework import mixins, permissions, viewsets
+from rest_framework.filters import SearchFilter
 
 from .models import Booking, Event
 from .serializers import BookingSerializer, EventSerializer
@@ -20,8 +21,9 @@ class EventFilter(filters.FilterSet):
 class EventViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Event.objects.all()
     serializer_class = EventSerializer
-    filter_backends = [filters.DjangoFilterBackend]
+    filter_backends = [filters.DjangoFilterBackend, SearchFilter]
     filterset_class = EventFilter
+    search_fields = ["title"]
 
 
 class BookingViewSet(
