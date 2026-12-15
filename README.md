@@ -36,12 +36,13 @@ python manage.py test
 ## API
 
 ```
-GET /api/events/            список мероприятий
-GET /api/events/{id}/       карточка мероприятия
-GET /api/events/upcoming/   будущие мероприятия без отмены
-GET /api/bookings/          мои брони
-POST /api/bookings/         забронировать билеты
-DELETE /api/bookings/{id}/  удалить свою бронь
+GET /api/events/                        список мероприятий
+GET /api/events/{id}/                   карточка мероприятия
+GET /api/events/upcoming/               будущие мероприятия без отмены
+POST /api/events/{id}/create-bookings/  забронировать билеты на это мероприятие
+GET /api/bookings/                      мои брони
+POST /api/bookings/                     забронировать билеты
+DELETE /api/bookings/{id}/              удалить свою бронь
 ```
 
 Фильтры и поиск по названию, можно сочетать через &:
@@ -83,6 +84,15 @@ POST /api/bookings/
 ```
 
 Ответ 400: {"event": ["Мероприятие отменено, бронировать билеты нельзя."]}
+
+Бронь через мероприятие, event берётся из адреса, проверки те же:
+
+```
+POST /api/events/7/create-bookings/
+{"quantity": 2}
+```
+
+Ответ 201, в ответе "event": 7 и "owner" текущего пользователя.
 
 Отрицательную цену не даёт сохранить форма в админке, а если обойти форму, запись отклонит база.
 

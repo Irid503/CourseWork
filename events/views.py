@@ -1,8 +1,9 @@
 from django.utils import timezone
 from django_filters import rest_framework as filters
-from rest_framework import mixins, permissions, viewsets
+from rest_framework import mixins, permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.filters import SearchFilter
+from rest_framework.response import Response
 
 from .models import Booking, Event
 from .serializers import BookingSerializer, EventSerializer
@@ -35,6 +36,20 @@ class EventViewSet(viewsets.ReadOnlyModelViewSet):
         page = self.paginate_queryset(events)
         serializer = self.get_serializer(page, many=True)
         return self.get_paginated_response(serializer.data)
+
+    @action(
+        methods=["post"],
+        detail=True,
+        url_path="create-bookings",
+        serializer_class=BookingSerializer,
+        permission_classes=[permissions.IsAuthenticated],
+    )
+    def create_bookings(self, request, pk=None):
+        event = self.get_object()
+        serializer = self.get_serializer(data={**request.data, "event": event.pk})
+        serializer.is_valid(raise_exception=True)
+        serializer.save(owner=request.user)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
 
 
 class BookingViewSet(
