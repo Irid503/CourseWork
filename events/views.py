@@ -1,3 +1,6 @@
+"""Представления API."""
+
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django_filters import rest_framework as filters
 from rest_framework import mixins, permissions, status, viewsets
@@ -10,6 +13,7 @@ from .serializers import BookingSerializer, EventSerializer
 
 
 class EventFilter(filters.FilterSet):
+    """Фильтры каталога мероприятий."""
     venue = filters.NumberFilter(field_name="venue")
     date = filters.DateFilter(field_name="starts_on")
     price_max = filters.NumberFilter(field_name="price", lookup_expr="lte")
@@ -22,6 +26,7 @@ class EventFilter(filters.FilterSet):
 
 
 class EventViewSet(viewsets.ReadOnlyModelViewSet):
+    """Каталог мероприятий только для чтения."""
     queryset = Event.objects.all()
     serializer_class = EventSerializer
     filter_backends = [filters.DjangoFilterBackend, SearchFilter]
@@ -30,6 +35,7 @@ class EventViewSet(viewsets.ReadOnlyModelViewSet):
 
     @action(methods=["get"], detail=False)
     def upcoming(self, request):
+        """Будущие мероприятия без отмены."""
         events = self.get_queryset().filter(
             starts_on__gte=timezone.localdate(), cancelled=False
         )
@@ -45,7 +51,8 @@ class EventViewSet(viewsets.ReadOnlyModelViewSet):
         permission_classes=[permissions.IsAuthenticated],
     )
     def create_bookings(self, request, pk=None):
-        event = self.get_object()
+        """Бронь на мероприятие из адреса."""
+        event = get_object_or_404(Event, pk=pk)
         serializer = self.get_serializer(data={**request.data, "event": event.pk})
         serializer.is_valid(raise_exception=True)
         serializer.save(owner=request.user)
@@ -58,6 +65,7 @@ class BookingViewSet(
     mixins.DestroyModelMixin,
     viewsets.GenericViewSet,
 ):
+    """Брони текущего пользователя."""
     serializer_class = BookingSerializer
     permission_classes = [permissions.IsAuthenticated]
 

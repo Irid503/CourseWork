@@ -1,9 +1,12 @@
+"""Сериализаторы API."""
+
 from rest_framework import serializers
 
 from .models import Booking, Event
 
 
 class EventSerializer(serializers.ModelSerializer):
+    """Мероприятие в каталоге."""
     class Meta:
         model = Event
         fields = [
@@ -19,6 +22,7 @@ class EventSerializer(serializers.ModelSerializer):
 
 
 class BookingSerializer(serializers.ModelSerializer):
+    """Бронь с проверкой лимита и отмены."""
     quantity = serializers.IntegerField(min_value=1)
 
     class Meta:

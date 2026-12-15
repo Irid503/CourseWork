@@ -1,3 +1,5 @@
+"""Тесты API броней."""
+
 from datetime import date
 
 from django.contrib.auth import get_user_model
@@ -7,6 +9,7 @@ from .models import Booking, Event, Venue
 
 
 class BookingApiTests(APITestCase):
+    """Создание и список броней."""
     def setUp(self):
         self.anna = get_user_model().objects.create_user(username="anna")
         self.boris = get_user_model().objects.create_user(username="boris")
@@ -20,6 +23,7 @@ class BookingApiTests(APITestCase):
         )
 
     def test_create_booking(self):
+        """Вошедший пользователь создаёт бронь."""
         self.client.force_authenticate(user=self.anna)
         response = self.client.post(
             "/api/bookings/", {"event": self.event.pk, "quantity": 1}, format="json"
@@ -29,6 +33,7 @@ class BookingApiTests(APITestCase):
         self.assertEqual(Booking.objects.get().owner, self.anna)
 
     def test_zero_quantity(self):
+        """Ноль билетов даёт 400, один билет проходит."""
         self.client.force_authenticate(user=self.anna)
         payload = {"event": self.event.pk, "quantity": 0}
         bad = self.client.post("/api/bookings/", payload, format="json")
@@ -43,6 +48,7 @@ class BookingApiTests(APITestCase):
         self.assertEqual(Booking.objects.get().quantity, 1)
 
     def test_create_without_login(self):
+        """Без входа бронь не создаётся."""
         response = self.client.post(
             "/api/bookings/", {"event": self.event.pk, "quantity": 1}, format="json"
         )
@@ -50,6 +56,7 @@ class BookingApiTests(APITestCase):
         self.assertEqual(Booking.objects.count(), 0)
 
     def test_list_only_own_bookings(self):
+        """В списке только свои брони."""
         own = Booking.objects.create(event=self.event, owner=self.anna, quantity=1)
         Booking.objects.create(event=self.event, owner=self.boris, quantity=1)
         self.client.force_authenticate(user=self.anna)

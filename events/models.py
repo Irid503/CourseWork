@@ -1,3 +1,5 @@
+"""Модели: площадки, мероприятия и брони."""
+
 from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.db import models
@@ -7,6 +9,7 @@ from simple_history.models import HistoricalRecords
 
 
 class Venue(models.Model):
+    """Площадка, где проходят мероприятия."""
     name = models.CharField("название", max_length=200)
     address = models.CharField("адрес", max_length=255, blank=True)
 
@@ -20,12 +23,15 @@ class Venue(models.Model):
 
 
 class EventQuerySet(models.QuerySet):
+    """Сложные запросы к мероприятиям."""
     def cheap_at_venue(self, venue, max_price=500):
+        """Бесплатные или недорогие мероприятия площадки, кроме отменённых."""
         return self.filter(
             (Q(price=0) | Q(price__lte=max_price)) & Q(venue=venue) & ~Q(cancelled=True)
         )
 
     def big_or_free_this_month(self, venue, min_limit=4):
+        """С большим лимитом или бесплатные в этом месяце, кроме площадки."""
         today = timezone.localdate()
         return self.filter(
             (Q(ticket_limit__gte=min_limit) | Q(price=0))
@@ -35,6 +41,7 @@ class EventQuerySet(models.QuerySet):
 
 
 class Event(models.Model):
+    """Мероприятие в каталоге."""
     title = models.CharField("название", max_length=200)
     description = models.TextField("описание", blank=True)
     venue = models.ForeignKey(
@@ -71,6 +78,7 @@ class Event(models.Model):
 
 
 class Booking(models.Model):
+    """Бронь билетов пользователем."""
     event = models.ForeignKey(
         Event,
         on_delete=models.PROTECT,
