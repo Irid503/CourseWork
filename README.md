@@ -4,7 +4,7 @@
 
 Python 3.14, Django 5.2, Django REST framework 3.18.
 
-## Запуск
+## Запуск локально
 
 ```
 python -m venv .venv
@@ -40,6 +40,25 @@ pylint events config
 ```
 
 Проверяются папки events (приложение) и config (настройки проекта). Миграции исключены, они создаются Django автоматически. manage.py тоже служебный и в команду не входит.
+
+## Запуск в Docker
+
+```
+docker build -t events .
+docker run -d --name events -p 8000:8000 events
+docker exec events python manage.py migrate
+docker exec events python manage.py loaddata demo
+docker exec -it events python manage.py createsuperuser
+```
+
+Сайт открывается на http://127.0.0.1:8000/, пользователи и адреса те же, что при локальном запуске. Тесты и линтер в контейнере:
+
+```
+docker exec events python manage.py test
+docker exec events pylint events config
+```
+
+База лежит внутри контейнера. `docker rm -f events` останавливает и удаляет его вместе с данными.
 
 ## API
 
