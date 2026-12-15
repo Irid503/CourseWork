@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from simple_history.models import HistoricalRecords
 
 
 class Venue(models.Model):
@@ -28,6 +29,7 @@ class Event(models.Model):
     starts_on = models.DateField("дата проведения")
     price = models.DecimalField("цена билета", max_digits=10, decimal_places=2)
     cancelled = models.BooleanField("отменено", default=False)
+    history = HistoricalRecords()
 
     class Meta:
         ordering = ["title", "id"]
