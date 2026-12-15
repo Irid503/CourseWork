@@ -74,3 +74,15 @@ POST /api/bookings/
 ```
 
 Ответ 400: {"quantity": ["Лимит билетов на одну бронь: 2."]}
+
+## Сложные запросы с Q
+
+В `python manage.py shell`:
+
+```python
+from events.models import Event
+Event.objects.cheap_at_venue(2)
+Event.objects.big_or_free_this_month(1)
+```
+
+Первый: бесплатные или до 500 ₽ мероприятия площадки 2, кроме отменённых. Второй: мероприятия текущего месяца с лимитом от 4 билетов или бесплатные, кроме площадки 1.
