@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.validators import MinValueValidator
 from django.db import models
 from django.db.models import Q
 from django.utils import timezone
@@ -44,7 +45,12 @@ class Event(models.Model):
     )
     ticket_limit = models.PositiveSmallIntegerField("лимит билетов на бронь")
     starts_on = models.DateField("дата проведения")
-    price = models.DecimalField("цена билета", max_digits=10, decimal_places=2)
+    price = models.DecimalField(
+        "цена билета",
+        max_digits=10,
+        decimal_places=2,
+        validators=[MinValueValidator(0)],
+    )
     cancelled = models.BooleanField("отменено", default=False)
     history = HistoricalRecords()
 
@@ -54,6 +60,11 @@ class Event(models.Model):
         ordering = ["title", "id"]
         verbose_name = "мероприятие"
         verbose_name_plural = "мероприятия"
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(price__gte=0), name="event_price_not_negative"
+            ),
+        ]
 
     def __str__(self):
         return f"{self.title} ({self.starts_on:%d.%m.%Y})"

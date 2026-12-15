@@ -27,6 +27,10 @@ class BookingSerializer(serializers.ModelSerializer):
         read_only_fields = ["owner", "created_at"]
 
     def validate(self, attrs):
+        if attrs["event"].cancelled:
+            raise serializers.ValidationError(
+                {"event": "Мероприятие отменено, бронировать билеты нельзя."}
+            )
         limit = attrs["event"].ticket_limit
         if attrs["quantity"] > limit:
             raise serializers.ValidationError(
