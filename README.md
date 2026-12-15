@@ -11,10 +11,19 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python manage.py migrate
+python manage.py loaddata demo
 python manage.py runserver
 ```
 
-Админка: http://127.0.0.1:8000/admin/, пользователя для входа создать командой `python manage.py createsuperuser`.
+`loaddata demo` загружает демо-данные из events/fixtures/demo.json. Тестовые пользователи, у всех пароль `password`:
+
+```
+anna     посетитель
+boris    посетитель
+manager  сотрудник, в админке может работать с площадками, мероприятиями и бронями
+```
+
+Админка: http://127.0.0.1:8000/admin/. Полный доступ, включая пользователей, у суперпользователя: `python manage.py createsuperuser`.
 
 Выгрузка мероприятий в Excel: в админке открыть «Мероприятия», нажать «Экспорт», выбрать xlsx. Фильтры списка учитываются в файле.
 
@@ -38,19 +47,19 @@ DELETE /api/bookings/{id}/  удалить свою бронь
 Фильтры и поиск по названию, можно сочетать через &:
 
 ```
-GET /api/events/?venue=1
-GET /api/events/?date=2030-09-01
+GET /api/events/?venue=2
+GET /api/events/?date=2027-01-20
 GET /api/events/?price_max=500
 GET /api/events/?cancelled=false
 GET /api/events/?min_limit=2
 GET /api/events/?search=концерт
 ```
 
-Брони доступны только после входа: http://127.0.0.1:8000/api-auth/login/
+Брони доступны только после входа: http://127.0.0.1:8000/api-auth/login/?next=/api/bookings/
 
 ## Примеры запросов
 
-Войти как пользователь, у мероприятия 1 лимит 2 билета на бронь.
+Войти как anna. У мероприятия 1 «Джазовый концерт» лимит 2 билета на бронь.
 
 ```
 POST /api/bookings/

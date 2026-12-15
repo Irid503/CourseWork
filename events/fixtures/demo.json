@@ -1,0 +1,356 @@
+[
+  {
+    "model": "auth.user",
+    "fields": {
+      "username": "anna",
+      "first_name": "Анна",
+      "password": "pbkdf2_sha256$1000000$F0bP8B76uobOXLmCbtxeZK$Gpg/Q99qYoEMg4uQE99ZRfu6YLWytrkd3aXRV8at9nc=",
+      "is_staff": false,
+      "is_superuser": false,
+      "is_active": true,
+      "date_joined": "2026-12-01T10:00:00Z",
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "fields": {
+      "username": "boris",
+      "first_name": "Борис",
+      "password": "pbkdf2_sha256$1000000$F0bP8B76uobOXLmCbtxeZK$Gpg/Q99qYoEMg4uQE99ZRfu6YLWytrkd3aXRV8at9nc=",
+      "is_staff": false,
+      "is_superuser": false,
+      "is_active": true,
+      "date_joined": "2026-12-01T10:00:00Z",
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "fields": {
+      "username": "manager",
+      "first_name": "Мария",
+      "password": "pbkdf2_sha256$1000000$F0bP8B76uobOXLmCbtxeZK$Gpg/Q99qYoEMg4uQE99ZRfu6YLWytrkd3aXRV8at9nc=",
+      "is_staff": true,
+      "is_superuser": false,
+      "is_active": true,
+      "date_joined": "2026-12-01T10:00:00Z",
+      "user_permissions": [
+        [
+          "add_venue",
+          "events",
+          "venue"
+        ],
+        [
+          "change_venue",
+          "events",
+          "venue"
+        ],
+        [
+          "delete_venue",
+          "events",
+          "venue"
+        ],
+        [
+          "view_venue",
+          "events",
+          "venue"
+        ],
+        [
+          "add_event",
+          "events",
+          "event"
+        ],
+        [
+          "change_event",
+          "events",
+          "event"
+        ],
+        [
+          "delete_event",
+          "events",
+          "event"
+        ],
+        [
+          "view_event",
+          "events",
+          "event"
+        ],
+        [
+          "add_booking",
+          "events",
+          "booking"
+        ],
+        [
+          "change_booking",
+          "events",
+          "booking"
+        ],
+        [
+          "delete_booking",
+          "events",
+          "booking"
+        ],
+        [
+          "view_booking",
+          "events",
+          "booking"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "events.venue",
+    "pk": 1,
+    "fields": {
+      "name": "Дом музыки",
+      "address": "Космодамианская наб., 52"
+    }
+  },
+  {
+    "model": "events.venue",
+    "pk": 2,
+    "fields": {
+      "name": "Парк Горького",
+      "address": "ул. Крымский Вал, 9"
+    }
+  },
+  {
+    "model": "events.venue",
+    "pk": 3,
+    "fields": {
+      "name": "Городская библиотека",
+      "address": "ул. Пушкина, 10"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 1,
+    "fields": {
+      "title": "Джазовый концерт",
+      "description": "",
+      "venue": 1,
+      "ticket_limit": 2,
+      "starts_on": "2027-01-20",
+      "price": "1500.00",
+      "cancelled": false
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 2,
+    "fields": {
+      "title": "Органный вечер",
+      "description": "",
+      "venue": 1,
+      "ticket_limit": 4,
+      "starts_on": "2027-02-03",
+      "price": "900.00",
+      "cancelled": false
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 3,
+    "fields": {
+      "title": "Лекция об архитектуре",
+      "description": "",
+      "venue": 3,
+      "ticket_limit": 1,
+      "starts_on": "2026-12-20",
+      "price": "0.00",
+      "cancelled": false
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 4,
+    "fields": {
+      "title": "Рок-концерт",
+      "description": "",
+      "venue": 2,
+      "ticket_limit": 4,
+      "starts_on": "2027-06-12",
+      "price": "2500.00",
+      "cancelled": false
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 5,
+    "fields": {
+      "title": "Стендап вечер",
+      "description": "",
+      "venue": 1,
+      "ticket_limit": 2,
+      "starts_on": "2026-12-27",
+      "price": "1200.00",
+      "cancelled": false
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 6,
+    "fields": {
+      "title": "Детский спектакль",
+      "description": "",
+      "venue": 1,
+      "ticket_limit": 4,
+      "starts_on": "2027-01-05",
+      "price": "600.00",
+      "cancelled": false
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 7,
+    "fields": {
+      "title": "Выставка фотографии",
+      "description": "",
+      "venue": 3,
+      "ticket_limit": 3,
+      "starts_on": "2026-12-18",
+      "price": "400.00",
+      "cancelled": false
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 8,
+    "fields": {
+      "title": "Кинопоказ под открытым небом",
+      "description": "",
+      "venue": 2,
+      "ticket_limit": 2,
+      "starts_on": "2027-06-05",
+      "price": "0.00",
+      "cancelled": false
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 9,
+    "fields": {
+      "title": "Камерный концерт",
+      "description": "",
+      "venue": 1,
+      "ticket_limit": 2,
+      "starts_on": "2026-11-28",
+      "price": "1800.00",
+      "cancelled": false
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 10,
+    "fields": {
+      "title": "Мастер-класс по керамике",
+      "description": "",
+      "venue": 3,
+      "ticket_limit": 1,
+      "starts_on": "2027-01-30",
+      "price": "2000.00",
+      "cancelled": false
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 11,
+    "fields": {
+      "title": "Новогодний концерт",
+      "description": "",
+      "venue": 2,
+      "ticket_limit": 6,
+      "starts_on": "2026-12-31",
+      "price": "0.00",
+      "cancelled": false
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 12,
+    "fields": {
+      "title": "Лекция о кино",
+      "description": "",
+      "venue": 3,
+      "ticket_limit": 3,
+      "starts_on": "2026-12-10",
+      "price": "0.00",
+      "cancelled": false
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 13,
+    "fields": {
+      "title": "Фестиваль уличной еды",
+      "description": "",
+      "venue": 2,
+      "ticket_limit": 5,
+      "starts_on": "2027-01-15",
+      "price": "300.00",
+      "cancelled": true
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 14,
+    "fields": {
+      "title": "Вечер романсов",
+      "description": "",
+      "venue": 1,
+      "ticket_limit": 2,
+      "starts_on": "2027-03-08",
+      "price": "1000.00",
+      "cancelled": true
+    }
+  },
+  {
+    "model": "events.booking",
+    "pk": 1,
+    "fields": {
+      "event": 1,
+      "owner": [
+        "anna"
+      ],
+      "quantity": 2,
+      "created_at": "2026-12-14T12:00:00Z"
+    }
+  },
+  {
+    "model": "events.booking",
+    "pk": 2,
+    "fields": {
+      "event": 1,
+      "owner": [
+        "boris"
+      ],
+      "quantity": 1,
+      "created_at": "2026-12-14T12:00:00Z"
+    }
+  },
+  {
+    "model": "events.booking",
+    "pk": 3,
+    "fields": {
+      "event": 6,
+      "owner": [
+        "anna"
+      ],
+      "quantity": 3,
+      "created_at": "2026-12-14T12:00:00Z"
+    }
+  },
+  {
+    "model": "events.booking",
+    "pk": 4,
+    "fields": {
+      "event": 4,
+      "owner": [
+        "boris"
+      ],
+      "quantity": 4,
+      "created_at": "2026-12-14T12:00:00Z"
+    }
+  }
+]
