@@ -67,7 +67,9 @@ GET /api/events/                        список мероприятий
 GET /api/events/{id}/                   карточка мероприятия
 GET /api/events/upcoming/               будущие мероприятия без отмены
 POST /api/events/{id}/create-bookings/  забронировать билеты на это мероприятие
+GET /api/venues/{id}/events/            мероприятия одной площадки
 GET /api/bookings/                      мои брони
+GET /api/bookings/?event={id}           мои брони на одно мероприятие
 POST /api/bookings/                     забронировать билеты
 DELETE /api/bookings/{id}/              удалить свою бронь
 ```

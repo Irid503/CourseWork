@@ -3,7 +3,7 @@
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django_filters import rest_framework as filters
-from rest_framework import mixins, permissions, status, viewsets
+from rest_framework import generics, mixins, permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.filters import SearchFilter
 from rest_framework.response import Response
@@ -59,6 +59,14 @@ class EventViewSet(viewsets.ReadOnlyModelViewSet):
         return Response(serializer.data, status=status.HTTP_201_CREATED)
 
 
+class VenueEventList(generics.ListAPIView):
+    """Мероприятия площадки, id площадки берётся из адреса."""
+    serializer_class = EventSerializer
+
+    def get_queryset(self):
+        return Event.objects.filter(venue_id=self.kwargs["venue_id"])
+
+
 class BookingViewSet(
     mixins.ListModelMixin,
     mixins.CreateModelMixin,
@@ -70,7 +78,11 @@ class BookingViewSet(
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        return Booking.objects.filter(owner=self.request.user)
+        queryset = Booking.objects.filter(owner=self.request.user)
+        event = self.request.query_params.get("event")
+        if event and event.isdigit():
+            queryset = queryset.filter(event_id=event)
+        return queryset
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
