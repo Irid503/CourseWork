@@ -14,7 +14,9 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Админка: http://127.0.0.1:8000/admin/
+Админка: http://127.0.0.1:8000/admin/, пользователя для входа создать командой `python manage.py createsuperuser`.
+
+Выгрузка мероприятий в Excel: в админке открыть «Мероприятия», нажать «Экспорт», выбрать xlsx. Фильтры списка учитываются в файле.
 
 Тесты:
 
