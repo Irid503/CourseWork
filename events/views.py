@@ -25,13 +25,18 @@ class EventFilter(filters.FilterSet):
         fields = ["venue", "date", "price_max", "cancelled", "min_limit"]
 
 
-class EventViewSet(viewsets.ReadOnlyModelViewSet):
-    """Каталог мероприятий только для чтения."""
+class EventViewSet(mixins.CreateModelMixin, viewsets.ReadOnlyModelViewSet):
+    """Каталог мероприятий, добавлять их может только сотрудник с правом."""
     queryset = Event.objects.all()
     serializer_class = EventSerializer
     filter_backends = [filters.DjangoFilterBackend, SearchFilter]
     filterset_class = EventFilter
     search_fields = ["title"]
+
+    def get_permissions(self):
+        if self.action == "create":
+            return [permissions.DjangoModelPermissions()]
+        return super().get_permissions()
 
     @action(methods=["get"], detail=False)
     def upcoming(self, request):
